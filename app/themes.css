@@ -1,0 +1,184 @@
+/* Color themes. Classic keeps the existing olive palette. A is cool periwinkle, B is neutral charcoal. */
+html[data-theme="cool"] {
+  --ui-canvas: #141a28;
+  --ui-surface: #1b2333;
+  --ui-raised: #273149;
+  --ui-border: #3c4a68;
+  --ui-text: #f3f6fc;
+  --ui-secondary: #c3cce0;
+  --ui-muted: #97a4c2;
+  --ui-accent: #b4c0ff;
+  --ui-on-accent: #171d36;
+  --ui-focus: #d0d7ff;
+  --paper: var(--ui-surface);
+  --ink: var(--ui-text);
+}
+html[data-theme="neutral"] {
+  --ui-canvas: #121212;
+  --ui-surface: #1b1b1b;
+  --ui-raised: #2a2a2a;
+  --ui-border: #3d3d3d;
+  --ui-text: #f5f5f5;
+  --ui-secondary: #cfcfcf;
+  --ui-muted: #a6a6a6;
+  --ui-accent: #f0f0f0;
+  --ui-on-accent: #171717;
+  --ui-focus: #ffffff;
+  --paper: var(--ui-surface);
+  --ink: var(--ui-text);
+}
+
+html[data-theme="cool"] .pixel-window.active { border-color: #7f8ec8; }
+html[data-theme="cool"] .primary-btn:hover { background: #c9d2ff; border-color: #c9d2ff; color: var(--ui-on-accent); }
+html[data-theme="cool"] .secondary-btn:hover,
+html[data-theme="cool"] .download-btn:hover { border-color: #7d8cb8; }
+html[data-theme="cool"] .availability { background: #24304a; border-color: #46567a; color: #d5ddff; }
+html[data-theme="cool"] .taskbar { background: #141b2af2; }
+html[data-theme="cool"] .taskbar-app.current { background: #b4c0ff22; border-color: #b4c0ff55; }
+html[data-theme="cool"] .taskbar-app i { background: #b4c0ff; }
+html[data-theme="cool"] .os-switch { background: #3a4660 !important; border-color: #66779a; }
+html[data-theme="cool"] .browser-site-icon { background: #2c3a58; color: var(--ui-accent); }
+html[data-theme="cool"] .contact-app input,
+html[data-theme="cool"] .contact-app textarea,
+html[data-theme="cool"] .browser-routebar select,
+html[data-theme="cool"] .browser-toolbar form { border-color: #4a5a7c; }
+html[data-theme="cool"] .contact-app input::placeholder,
+html[data-theme="cool"] .contact-app textarea::placeholder { color: #93a0c0; }
+html[data-theme="cool"] .window-body { scrollbar-color: #6d7ca8 var(--ui-surface); }
+html[data-theme="cool"] .show-desktop:after { background: #b7c2e6; }
+html[data-theme="cool"] .desktop-icon:focus-visible { outline-color: #d5dcff; }
+
+html[data-theme="neutral"] .pixel-window.active { border-color: #6a6a6a; }
+html[data-theme="neutral"] .primary-btn:hover { background: #ffffff; border-color: #ffffff; color: var(--ui-on-accent); }
+html[data-theme="neutral"] .secondary-btn:hover,
+html[data-theme="neutral"] .download-btn:hover { border-color: #8a8a8a; }
+html[data-theme="neutral"] .availability { background: #2a2a2a; border-color: #4a4a4a; color: #f0f0f0; }
+html[data-theme="neutral"] .taskbar { background: #141414f2; }
+html[data-theme="neutral"] .taskbar-app.current { background: #ffffff1c; border-color: #ffffff40; }
+html[data-theme="neutral"] .taskbar-app i { background: #f0f0f0; }
+html[data-theme="neutral"] .os-switch { background: #3a3a3a !important; border-color: #6a6a6a; }
+html[data-theme="neutral"] .browser-site-icon { background: #333333; color: var(--ui-accent); }
+html[data-theme="neutral"] .contact-app input,
+html[data-theme="neutral"] .contact-app textarea,
+html[data-theme="neutral"] .browser-routebar select,
+html[data-theme="neutral"] .browser-toolbar form { border-color: #555555; }
+html[data-theme="neutral"] .contact-app input::placeholder,
+html[data-theme="neutral"] .contact-app textarea::placeholder { color: #9a9a9a; }
+html[data-theme="neutral"] .window-body { scrollbar-color: #6e6e6e var(--ui-surface); }
+html[data-theme="neutral"] .show-desktop:after { background: #d0d0d0; }
+html[data-theme="neutral"] .desktop-icon:focus-visible { outline-color: #ffffff; }
+
+/* Theme colors no longer draw a tile around desktop icons; the soft shadow comes from ui-system.css. */
+@media (min-width: 701px) {
+  html[data-theme="cool"] .desktop-icon .icon-art,
+  html[data-theme="neutral"] .desktop-icon .icon-art,
+  html[data-theme="cool"] .desktop-icon.selected .icon-art,
+  html[data-theme="neutral"] .desktop-icon.selected .icon-art {
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 6px; }
+.theme-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 108px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+}
+.theme-choice:hover { background: var(--ui-raised); }
+.theme-choice[aria-pressed="true"] { border-color: var(--ui-accent); box-shadow: 0 0 0 1px var(--ui-accent); }
+.theme-choice strong { font: 600 14px/1.3 "DM Sans", sans-serif; }
+.theme-choice small { color: var(--ui-secondary); font-size: 12px; line-height: 1.45; }
+.theme-swatches { display: flex; gap: 5px; }
+.theme-swatches i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ffffff33; display: block; }
+.theme-setting { padding: 18px 0 8px; border-bottom: 1px solid var(--ui-divider); }
+.theme-setting h3 { font: 600 15px/1.5 "DM Sans", sans-serif; }
+.theme-setting p { font-size: 14px; line-height: 1.6; color: var(--ui-secondary); margin: 2px 0 12px; }
+
+.theme-menu {
+  position: absolute;
+  z-index: 1200;
+  width: 220px;
+  padding: 8px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 36px #0c171c50;
+}
+.theme-menu > span { display: block; padding: 6px 8px 8px; font: 600 11px/1.4 "DM Sans", sans-serif; letter-spacing: 1px; color: var(--ui-muted); }
+.theme-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-text);
+  text-align: left;
+  font-size: 14px;
+}
+.theme-menu button:hover,
+.theme-menu button[aria-pressed="true"] { background: var(--ui-raised); }
+.theme-menu .theme-swatches { margin-left: auto; }
+.system-tray .theme-toggle { display: grid; place-items: center; }
+
+.desktop-context .theme-context { display: grid; gap: 2px; padding: 4px 6px 8px; }
+.desktop-context .theme-context > span { padding: 6px 10px 2px; font: 600 11px/1.4 "DM Sans", sans-serif; letter-spacing: 1px; color: var(--ui-muted); }
+.desktop-context .theme-context button { min-height: 36px; }
+
+@media (min-width: 701px) {
+  .theme-menu { left: 86px; bottom: 16px; }
+}
+@media (max-width: 700px) {
+  .theme-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .theme-choice { min-height: 0; padding: 10px 8px; gap: 6px; }
+  .theme-choice strong { font-size: 12px; line-height: 1.25; }
+  .theme-swatches i { width: 14px; height: 14px; }
+  .taskbar .system-tray > button.theme-toggle:not(.clock):not(.show-desktop) { display: grid; width: 40px; min-width: 40px; height: 44px; place-items: center; border-radius: 10px; }
+  .theme-menu { left: 12px; right: 12px; width: auto; bottom: calc(var(--mobile-bottom, 76px) + 10px); }
+}
+
+.scene-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 6px; }
+.scene-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px;
+  text-align: left;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+}
+.scene-choice img {
+  display: block;
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  object-position: center bottom;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+.scene-choice:hover { background: var(--ui-raised); }
+.scene-choice[aria-pressed="true"] { border-color: var(--ui-accent); box-shadow: 0 0 0 1px var(--ui-accent); }
+.scene-choice strong { font: 600 14px/1.3 "DM Sans", sans-serif; }
+.scene-choice small { color: var(--ui-secondary); font-size: 12px; line-height: 1.45; }
+/* Phones: background scenes stay a 2-column grid instead of one card per row. */
+@media (max-width: 700px), (max-height: 500px) and (max-width: 1000px) {
+  .scene-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .scene-choice { padding: 6px; gap: 6px; }
+  .scene-choice img { height: 92px; }
+  .scene-choice strong { font-size: 13px; }
+}

@@ -117,3 +117,83 @@ button:disabled{opacity:.48}.primary-btn:disabled:hover{background:var(--ui-acce
 .source-summary>div>span{font-size:12px;color:var(--ui-muted)}.source-summary p{font-size:14px;line-height:1.6;color:var(--ui-secondary)}
 .terminal-history{font-size:14px;line-height:1.7;overflow-wrap:anywhere}.empty-bin{padding:36px 24px}.empty-bin h2{font-size:30px;line-height:1.25}.empty-bin p{max-width:40ch;margin-inline:auto}
 @media(max-width:360px){.skill-grid{grid-template-columns:1fr}.availability{white-space:normal}.browser-tabs button{font-size:12px;gap:4px}.browser-tabs svg{width:13px}.snake-overlay h3{font-size:20px}.snake-overlay p{font-size:13px}.snake-overlay{gap:10px;padding:12px}.snake-status{font-size:11px}.snake-heading h2{font-size:24px}.about-actions{flex-direction:column}.contact-links{flex-direction:column}}
+
+/* Modern type: large headings and titles use DM Sans. Pixelify Sans stays only on hidden decorative marks. */
+.titlebar-label,
+.about-hero h1,
+.start-profile strong,
+.calendar-popover h3,
+.app-padding h2,
+.browser-heading h2,
+.project-info h3,
+.project-detail-head h2,
+.section-line h3,
+.resume-heading,
+.resume-profile h3,
+.timeline h3,
+.terminal-app h2,
+.system-info strong,
+.empty-bin h2 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Desktop window titles use the app name (About me, Projects, ...) instead of the filename-style label. */
+.titlebar-label .window-file-name { display: none; }
+.titlebar-label .window-app-name { display: inline; }
+
+/* Desktop icons: no tile behind the pixel drawing, only a soft shadow so it reads on the wallpaper. */
+@media (min-width: 701px) {
+  .desktop-icon .icon-art,
+  .desktop-icon:hover .icon-art,
+  .desktop-icon.selected .icon-art,
+  .free-desktop-icons .desktop-icon.dragging .icon-art {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .desktop-icon .icon-art {
+    filter: drop-shadow(0 1px 1px #06101cb3) drop-shadow(0 4px 7px #06101c80);
+  }
+  .desktop-icon:hover .icon-art {
+    filter: drop-shadow(0 2px 2px #06101cb3) drop-shadow(0 6px 10px #06101c8c);
+  }
+  .desktop-icon.selected .icon-art {
+    filter: drop-shadow(0 0 1px #f4ffe0cc) drop-shadow(0 1px 1px #06101cb3) drop-shadow(0 4px 8px #06101c8c);
+  }
+}
+
+/* About me introduction, split into shorter paragraphs. */
+.intro-text p { margin: 0; }
+.intro-text p + p { margin-top: 12px; }
+
+/* Cleanup: keep the experience badge on the right now that the About me slogan is gone. */
+.intro-top { justify-content: flex-end; }
+/* Résumé introduction, split into shorter paragraphs like About me. */
+.resume-intro p { margin: 0; }
+.resume-intro p + p { margin-top: 12px; }
+
+/* Desktop icon hover: no large hover background; the icon pops up a little instead. */
+@media (min-width: 701px) {
+  .desktop-icon:hover:not(.selected):not(.dragging) {
+    background: transparent;
+    border-color: transparent;
+  }
+  .desktop-icon:hover:not(.dragging) .icon-art {
+    animation: none;
+    transform: translateY(-4px) scale(1.08);
+    transition: transform .18s ease, filter .18s ease;
+  }
+}
+
+/* The same desktop hover background was also painting phone icons; remove only that hover background there. */
+@media (max-width: 700px) {
+  .desktop-icon:hover:not(.selected):not(.dragging) {
+    background: transparent;
+    border-color: transparent;
+  }
+}

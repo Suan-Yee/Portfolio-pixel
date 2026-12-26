@@ -3,6 +3,8 @@ import "./globals.css";
 import "./refinement.css";
 import "./ui-system.css";
 import "./mobile.css";
+import "./themes.css";
+import "./phone.css";
 
 export const metadata: Metadata = {
   title: "Suan Yee Aung — Software Engineer",
@@ -20,7 +22,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("pixel-theme");if(t==="cool"||t==="neutral")document.documentElement.dataset.theme=t}catch(e){}',
+          }}
+        />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

@@ -221,7 +221,8 @@
   .system-tray .clock strong { font:9px 'DM Sans',sans-serif; color:#e0e8e0; }
   .system-tray .clock span { display:none; }
   .system-tray .show-desktop { width:30px; height:4px; margin:0; border:0; border-top:1px solid #ffffff50; border-bottom:1px solid #ffffff20; border-radius:3px; }
-  .desktop-icons.free-desktop-icons { inset:0 0 var(--dock-clearance) var(--left-dock-width); }
+  /* The dock is a left rail on desktop, so the icon grid no longer reserves the old bottom-dock gap. */
+  .desktop-icons.free-desktop-icons { inset:0 0 10px var(--left-dock-width); }
   .desktop-icons.free-desktop-icons.compact-icon-grid { inset:32px 18px auto var(--left-dock-width); }
   .start-menu { left:86px; bottom:12px; max-height:calc(100dvh - 24px); border-color:#ffffff20; box-shadow:0 15px 50px #0b101466; }
   .calendar-popover { left:86px; right:auto; bottom:12px; }

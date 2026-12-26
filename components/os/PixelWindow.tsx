@@ -2,6 +2,7 @@
 import { useRef, useEffect, useState } from "react";
 import { apps, type AppId } from "@/lib/portfolio";
 import PixelIcon from "./PixelIcon";
+import { isPhoneLayout } from "@/lib/phone-layout";
 export type WindowState = {
   id: AppId;
   x: number;
@@ -19,6 +20,7 @@ type Props = {
   onClose: () => void;
   onMinimize: () => void;
   onMaximize: () => void;
+  onHome?: () => void;
   children: React.ReactNode;
 };
 export default function PixelWindow({
@@ -29,6 +31,7 @@ export default function PixelWindow({
   onClose,
   onMinimize,
   onMaximize,
+  onHome,
   children,
 }: Props) {
   const app = apps.find((a) => a.id === w.id)!;
@@ -41,15 +44,25 @@ export default function PixelWindow({
   moveRef.current = onMove;
   useEffect(() => {
     const fit = () => {
-      if (innerWidth <= 700 || w.maximized || w.minimized || !ref.current) return;
-      const bounds = ref.current.getBoundingClientRect();
-      const x = Math.max(88 - bounds.width + 180, Math.min(bounds.left, innerWidth - 180));
-      const y = Math.max(12, Math.min(bounds.top, innerHeight - 60));
-      if (Math.abs(x - bounds.left) > 1 || Math.abs(y - bounds.top) > 1) moveRef.current(x, y);
+      if (innerWidth <= 700 || isPhoneLayout() || w.maximized || w.minimized || !ref.current) return;
+      // Use layout position, not getBoundingClientRect. The open animation
+      // translates the window downward, and reading that visual top pushed it lower.
+      const left = ref.current.offsetLeft;
+      const top = ref.current.offsetTop;
+      const width = ref.current.offsetWidth;
+      const height = ref.current.offsetHeight;
+      const x = Math.max(88 - width + 180, Math.min(left, innerWidth - 180));
+      // Keep the whole window on screen. Tall windows were opening too low,
+      // with their bottoms cut off, because only the title bar was kept visible.
+      const margin = 16;
+      const maxTop = Math.max(12, innerHeight - height - margin);
+      const y = Math.max(12, Math.min(top, maxTop));
+      if (Math.abs(x - left) > 1 || Math.abs(y - top) > 1) moveRef.current(x, y);
     };
     const frame = requestAnimationFrame(fit);
+    const settled = window.setTimeout(fit, 420);
     window.addEventListener("resize", fit);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", fit); };
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(settled); window.removeEventListener("resize", fit); };
   }, [w.maximized, w.minimized]);
   useEffect(() => {
     if (active && !w.minimized) ref.current?.focus({ preventScroll: true });
@@ -80,7 +93,8 @@ export default function PixelWindow({
             (e.target as HTMLElement).closest("button") ||
             e.button !== 0 ||
             w.maximized ||
-            innerWidth < 701
+            innerWidth < 701 ||
+            isPhoneLayout()
           )
             return;
           drag.current = { x: e.clientX, y: e.clientY, ox: w.x, oy: w.y };
@@ -116,6 +130,9 @@ export default function PixelWindow({
         }}
         onLostPointerCapture={() => { drag.current = null; setDragging(false); }}
       >
+        <button type="button" className="phone-back" onClick={() => (onHome ?? onMinimize)()} aria-label="Back to home screen">
+          <span aria-hidden="true">‹</span> Home
+        </button>
         <div className="titlebar-label">
           <PixelIcon id={w.id} size={20} />
           <span className="window-file-name">{app.file}</span>
@@ -142,18 +159,6 @@ export default function PixelWindow({
         </div>
       </header>
       <div className="window-body">{children}</div>
-      <footer className="window-status">
-        <span>
-          <i />
-          {active ? "Ready" : "Idle"}
-        </span>
-        <span>
-          {w.id === "about"
-            ? "a human, not a chatbot"
-            : `portfolio://applications/${w.id}`}
-          <b>◢</b>
-        </span>
-      </footer>
     </section>
   );
 }

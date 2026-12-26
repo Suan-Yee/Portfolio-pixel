@@ -17,14 +17,21 @@ import PixelIcon from "./PixelIcon";
 import PixelWindow, { type WindowState } from "./PixelWindow";
 import { Application } from "./Apps";
 import DesktopIcons from "./DesktopIcons";
+import { applyTheme, readTheme, type ThemeId } from "@/lib/theme";
+import { readScene, saveScene, type SceneId } from "@/lib/scenes";
+import { isPhoneLayout } from "@/lib/phone-layout";
+const phoneHomeApps: AppId[] = ["about", "projects", "resume", "skills", "experience", "education", "github", "contact", "browser", "snake", "settings"];
+const phoneDockApps: AppId[] = ["about", "projects", "resume", "contact"];
+const appName = (id: AppId) => apps.find((a) => a.id === id)!.name;
 export default function Desktop() {
   const [resetIcons, setResetIcons] = useState(0);
+  const [booted, setBooted] = useState(false);
   const [loaded, setLoaded] = useState(false),
     [windows, setWindows] = useState<WindowState[]>([
       {
         id: "about",
         x: 290,
-        y: 115,
+        y: 24,
         z: 11,
         minimized: false,
         maximized: false,
@@ -39,13 +46,18 @@ export default function Desktop() {
     [motion, setMotion] = useState(true),
     [motionOverride, setMotionOverride] = useState(false),
     [sound, setSound] = useState(false),
-    [context, setContext] = useState<{ x: number; y: number } | null>(null);
+    [context, setContext] = useState<{ x: number; y: number } | null>(null),
+    [theme, setTheme] = useState<ThemeId>("classic"),
+    [scene, setScene] = useState<SceneId>("lake");
   const ambience = useLakeAudio(night);
   const topZ = useRef(11),
     toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null),
     audio = useRef<AudioContext | null>(null);
   useEffect(() => {
     setLoaded(true);
+    setBooted(true);
+    // Phones open on the home screen instead of inside About me.
+    if (isPhoneLayout()) setWindows([]);
     setTime(new Date());
     const t = setInterval(() => setTime(new Date()), 1000);
     try {
@@ -57,11 +69,15 @@ export default function Desktop() {
       setMotionOverride(currentDefaults ? p.motionOverride ?? false : false);
       setSound(p.sound ?? false);
     } catch {}
+    const savedTheme = readTheme();
+    setTheme(savedTheme);
+    applyTheme(savedTheme);
+    setScene(readScene());
     setWindows((ws) =>
       ws.map((w) => ({
         ...w,
         x: Math.max(160, Math.round((innerWidth - 720) / 2)),
-        y: Math.max(76, Math.round((innerHeight - 580) / 2)),
+        y: 24,
       })),
     );
     return () => {
@@ -128,16 +144,20 @@ export default function Desktop() {
                 Math.max(160, (innerWidth - 720) / 2) + (ws.length % 4) * 24,
                 Math.max(0, innerWidth - 670),
               ),
-              y: Math.min(
-                105 + (ws.length % 4) * 25,
-                Math.max(40, innerHeight - 560),
-              ),
+              y: 24 + (ws.length % 4) * 18,
               z: ++topZ.current,
               minimized: false,
               maximized: false,
             },
           ];
     });
+  };
+  const goHome = () => {
+    setMenu(false);
+    setCalendar(false);
+    setContext(null);
+    setSelected(null);
+    setWindows((ws) => ws.map((w) => ({ ...w, minimized: true })));
   };
   const patch = (id: AppId, p: Partial<WindowState>) =>
     setWindows((ws) => ws.map((w) => (w.id === id ? { ...w, ...p } : w)));
@@ -185,7 +205,7 @@ export default function Desktop() {
       : 30;
   return (
     <main
-      className={`desktop ${night ? "night" : ""} ${!motion ? "still" : ""} ${windows.some(w => w.id === active && w.maximized) ? "fullscreen-app" : ""}`}
+      className={`desktop ${booted ? "booted" : ""} ${active ? "phone-app-open" : ""} ${night ? "night" : ""} ${!motion ? "still" : ""} ${windows.some(w => w.id === active && w.maximized) ? "fullscreen-app" : ""}`}
       onContextMenu={(e) => {
         if ((e.target as HTMLElement).closest(".pixel-window,.taskbar")) return;
         e.preventDefault();
@@ -211,7 +231,7 @@ export default function Desktop() {
       }}
     >
       <div className="os-shell">
-        <PixelWorld night={night} animate={motion} motionOverride={motionOverride} />
+        <PixelWorld night={night} animate={motion} motionOverride={motionOverride} scene={scene} />
         <div className="world-grain" />
         <DesktopIcons selected={selected} select={setSelected} open={open} opened={windows.map(w => w.id)} resetSignal={resetIcons}/>
         <div className="desktop-sticker">
@@ -247,12 +267,49 @@ export default function Desktop() {
           <br />
           <small>Go on. Make yourself at home.</small>
         </div>
-        <div className="world-caption">
-          <span>
-            {night ? "☾ AFTER HOURS" : "☀ DAYLIGHT"}
-          </span>
-          <p>Somewhere between ideas & reality.</p>
-          <div>SCENE 001 — THE QUIET COAST</div>
+        <div className="phone-status" aria-label="Status bar">
+          <button
+            className="phone-status-time"
+            onClick={() => setCalendar(!calendar)}
+            aria-label="Open calendar"
+            aria-expanded={calendar}
+          >
+            {time?.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false }) ?? "--:--"}
+          </button>
+          <div className="phone-status-controls">
+            <button
+              aria-label={night ? "Switch to daytime" : "Switch to night"}
+              aria-pressed={night}
+              onClick={() => setNight(!night)}
+            >
+              {night ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+            <button
+              aria-label={sound ? "Mute interface sounds" : "Enable interface sounds"}
+              aria-pressed={sound}
+              onClick={() => setSound(!sound)}
+            >
+              {sound ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            </button>
+          </div>
+        </div>
+        <nav className="phone-home" aria-label="Home screen apps">
+          {phoneHomeApps.map((id) => (
+            <button key={id} className="phone-app" data-app={id} onClick={() => open(id)}>
+              <span className="phone-app-art"><PixelIcon id={id} size={60} /></span>
+              <span className="phone-app-label">{appName(id)}</span>
+            </button>
+          ))}
+        </nav>
+        <nav className="phone-dock" aria-label="Dock">
+          {phoneDockApps.map((id) => (
+            <button key={id} className="phone-dock-app" data-dock-app={id} aria-label={appName(id)} onClick={() => open(id)}>
+              <PixelIcon id={id} size={40} />
+            </button>
+          ))}
+        </nav>
+        <div className="phone-home-indicator-zone">
+          <button className="phone-home-indicator" aria-label="Back to home screen" onClick={goHome} />
         </div>
         <div className="window-manager">
           {windows.map((w) => (
@@ -266,6 +323,7 @@ export default function Desktop() {
               onMove={(x, y) => patch(w.id, { x, y })}
               onClose={() => close(w.id)}
               onMinimize={() => patch(w.id, { minimized: true })}
+              onHome={goHome}
               onMaximize={() => patch(w.id, { maximized: !w.maximized })}
             >
               <Application
@@ -280,6 +338,16 @@ export default function Desktop() {
                 ambience={ambience}
                 sound={sound}
                 setSound={setSound}
+                theme={theme}
+                setTheme={(value) => {
+                  setTheme(value);
+                  applyTheme(value);
+                }}
+                scene={scene}
+                setScene={(value) => {
+                  setScene(value);
+                  saveScene(value);
+                }}
               />
             </PixelWindow>
           ))}
@@ -293,12 +361,10 @@ export default function Desktop() {
                 <span>{profile.role}</span>
               </div>
             </div>
-            <span className="eyebrow menu-label">YOUR NEXT DESTINATION</span>
             {apps.map((a) => (
                 <button key={a.id} onClick={() => open(a.id)}>
                   <PixelIcon id={a.id} size={24} />
                   <span>{a.name}</span>
-                  <ChevronRight size={13} />
                 </button>
               ))}
             <div className="start-footer">
@@ -383,12 +449,12 @@ export default function Desktop() {
                     if (active === w.id) patch(w.id, { minimized: true });
                     else patch(w.id, { minimized: false, z: ++topZ.current });
                   }}
-                  aria-label={`${w.minimized ? "Restore" : "Switch to"} ${apps.find((a) => a.id === w.id)!.name}`}
-                  title={apps.find((a) => a.id === w.id)!.name}
+                  aria-label={`${w.minimized ? "Restore" : "Switch to"} ${appName(w.id)}`}
+                  title={appName(w.id)}
                   aria-pressed={active === w.id}
                 >
                   <PixelIcon id={w.id} size={22} />
-                  <span>{apps.find((a) => a.id === w.id)!.name}</span>
+                  <span>{appName(w.id)}</span>
                   {active === w.id && <i />}
                 </button>
               ))}

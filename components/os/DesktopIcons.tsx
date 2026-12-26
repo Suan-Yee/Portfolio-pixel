@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { apps, type AppId } from "@/lib/portfolio";
 import { GRID, arrangeGrid, clampCell, gridSize, placeInGrid, type Cell, type GridLayout } from "@/lib/desktop-grid";
 import PixelIcon from "./PixelIcon";
+import { isPhoneLayout } from "@/lib/phone-layout";
 
 const STORAGE_KEY = "pixel-desktop-grid-v2";
 const desktopApps = apps.filter(a => ["about", "projects", "resume", "skills", "github", "contact", "browser", "snake"].includes(a.id));
@@ -24,7 +25,7 @@ export default function DesktopIcons({ selected, select, open, opened, resetSign
   useEffect(() => {
     const measure = () => {
       const rect = area.current!.getBoundingClientRect();
-      setSize({ width: rect.width, height: rect.height, compact: innerWidth <= 700 });
+      setSize({ width: rect.width, height: rect.height, compact: isPhoneLayout() });
     };
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");

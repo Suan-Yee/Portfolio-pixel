@@ -7,7 +7,6 @@ import {
   Send,
   ExternalLink,
   MapPin,
-  Check,
   Code2,
   Heart,
 } from "lucide-react";
@@ -22,6 +21,8 @@ import {
 import PixelIcon from "./PixelIcon";
 import { Switch } from "@/components/ui/switch";
 import SourceSummary from "./SourceSummary";
+import { themes, type ThemeId } from "@/lib/theme";
+import { scenes, type SceneId } from "@/lib/scenes";
 type Props = {
   open: (id: AppId) => void;
   notify: (text: string) => void;
@@ -33,12 +34,15 @@ type Props = {
   ambience: { enabled: boolean; toggle: (v: boolean) => void; volume: number; setVolume: (v: number) => void };
   sound: boolean;
   setSound: (v: boolean) => void;
+  theme: ThemeId;
+  setTheme: (v: ThemeId) => void;
+  scene: SceneId;
+  setScene: (v: SceneId) => void;
 };
 export function AboutApp({ open }: Pick<Props, "open">) {
   return (
     <div className="about-app">
       <div className="intro-top">
-        <span className="eyebrow">HELLO, WORLD.</span>
         <span className="availability">
           <i />
           {profile.availability}
@@ -52,7 +56,11 @@ export function AboutApp({ open }: Pick<Props, "open">) {
             <br />
             <span className="role">{profile.role}</span>
           </h1>
-          <p className="intro-text">{profile.introduction}</p>
+          <div className="intro-text">
+            {profile.introductionParts.map((part) => (
+              <p key={part}>{part}</p>
+            ))}
+          </div>
         </div>
         <div className="avatar-wrap">
           <div className="avatar">
@@ -160,7 +168,6 @@ export function ProjectApp({ open }: Pick<Props, "open">) {
         <>
           <div className="app-heading">
             <div>
-              <span className="eyebrow">MADE WITH INTENTION</span>
               <h2>
                 Selected work<span className="lime-dot">.</span>
               </h2>
@@ -218,7 +225,6 @@ export function ProjectApp({ open }: Pick<Props, "open">) {
 export function SkillsApp() {
   return (
     <div className="app-padding">
-      <span className="eyebrow">TECHNICAL SKILLS</span>
       <h2>My developer toolkit.</h2>
       <p className="subtext">
         The modules I reach for to turn ideas into working software.
@@ -237,9 +243,6 @@ export function SkillsApp() {
                 <span className="package-symbol">{["{ }", "</>", "⌘", "+"][i % 4]}</span>
                 <div>
                   <strong>{s}</strong>
-                  <small>
-                    Experience <Check size={10} />
-                  </small>
                 </div>
               </div>
             ))}
@@ -281,7 +284,6 @@ export function ResumeApp({
     <div className="app-padding resume-app">
       <div className="app-heading">
         <div>
-          <span className="eyebrow">THE JOURNEY SO FAR</span>
           <h2>
             {section === "resume"
               ? "Curriculum vitae."
@@ -307,7 +309,11 @@ export function ResumeApp({
           <p>
             {profile.role} · {profile.focus}
           </p>
-          <p>{profile.introduction}</p>
+          <div className="resume-intro">
+            {profile.introductionParts.map((part) => (
+              <p key={part}>{part}</p>
+            ))}
+          </div>
           <button className="secondary-btn" onClick={download}>
             <Download size={15} /> Download CV (.docx)
           </button>
@@ -417,7 +423,6 @@ export function ContactApp({ notify }: Pick<Props, "notify">) {
   const [sent, setSent] = useState(false);
   return (
     <div className="app-padding contact-app">
-      <span className="eyebrow">INBOX IS OPEN</span>
       <h2>
         Let’s make something
         <br />
@@ -514,19 +519,63 @@ export function SettingsApp(p: Props) {
   }, []);
   return (
     <div className="app-padding">
-      <span className="eyebrow">MAKE YOURSELF AT HOME</span>
       <h2>System preferences.</h2>
       <p className="subtext">A little desktop, just the way you like it.</p>
+      <div className="theme-setting scene-setting">
+        <h3>Background scene</h3>
+        <p>Choose the living wallpaper. Night sky still switches the selected scene between day and night.</p>
+        <div className="scene-picker" role="group" aria-label="Background scene">
+          {scenes.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="scene-choice"
+              aria-pressed={p.scene === item.id}
+              onClick={() => p.setScene(item.id)}
+            >
+              <img
+                src={p.night ? item.thumbNight : item.thumbDay}
+                alt=""
+                width={320}
+                height={180}
+              />
+              <strong>{item.name}</strong>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="theme-setting">
+        <h3>Color theme</h3>
+        <p>Choose Classic, A · Cool, or B · Neutral. This stays on this device.</p>
+        <div className="theme-picker" role="group" aria-label="Color theme">
+          {themes.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="theme-choice"
+              aria-pressed={p.theme === item.id}
+              onClick={() => p.setTheme(item.id)}
+            >
+              <span className="theme-swatches" aria-hidden="true">
+                {item.swatch.map((color) => (
+                  <i key={color} style={{ background: color }} />
+                ))}
+              </span>
+              <strong>{item.name}</strong>
+            </button>
+          ))}
+        </div>
+      </div>
       {[
         {
           label: "Night sky",
-          desc: "Switch between a moonlit lake and a sunlit daytime landscape.",
+          desc: "Switch the selected background between its night and daytime version.",
           v: p.night,
           set: p.setNight,
         },
         {
           label: "Living wallpaper",
-          desc: reducedMotion && !p.motionOverride ? "Reduced motion is enabled on your device. Turn on to animate this wallpaper." : "Rippling water, flying birds, drifting clouds, and a passing car.",
+          desc: reducedMotion && !p.motionOverride ? "Reduced motion is enabled on your device. Turn on to animate this wallpaper." : "Water, birds, clouds, lights, and other small motion on the selected scene.",
           v: p.motion && (!reducedMotion || p.motionOverride),
           set: p.setMotion,
         },

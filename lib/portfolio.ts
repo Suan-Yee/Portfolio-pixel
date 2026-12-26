@@ -2,6 +2,12 @@
 export const profile = {
   name: "Suan Yee Aung", firstName: "Suan Yee Aung", role: "Software Engineer", focus: "Java Backend Developer",
   introduction: "I’m a software engineer with 2+ years of experience maintaining and enhancing existing Java applications for Japanese trading and enterprise systems. I work on customer-requested modifications, defect resolution, batch processing, SQL queries, and business reporting, and build backend applications and automation tools. I quickly learn unfamiliar codebases, debug across frontend, backend, and database layers, and turn operational requirements into maintainable modules. I’m comfortable using AI-assisted and agentic coding workflows to speed up repository analysis, implementation planning, debugging, and documentation.",
+  introductionParts: [
+    "I’m a software engineer with 2+ years of experience maintaining and enhancing existing Java applications for Japanese trading and enterprise systems.",
+    "I work on customer-requested modifications, defect resolution, batch processing, SQL queries, and business reporting, and build backend applications and automation tools.",
+    "I quickly learn unfamiliar codebases, debug across frontend, backend, and database layers, and turn operational requirements into maintainable modules.",
+    "I’m comfortable using AI-assisted and agentic coding workflows to speed up repository analysis, implementation planning, debugging, and documentation.",
+  ],
   location: "", availability: "2+ years of experience", email: "mgsuansyeey@gmail.com", phone: "+95 9 442502737",
   github: "https://github.com/Suan-Yee", linkedin: "https://www.linkedin.com/in/suan-yee-aung-3100b8243",
   cv: "/cv/Suan_Yee_Aung_CV.docx", sample: false,
