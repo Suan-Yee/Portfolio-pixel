@@ -20,7 +20,7 @@ import DesktopIcons from "./DesktopIcons";
 import { applyTheme, readTheme, type ThemeId } from "@/lib/theme";
 import { readScene, saveScene, type SceneId } from "@/lib/scenes";
 import { isPhoneLayout } from "@/lib/phone-layout";
-const phoneHomeApps: AppId[] = ["about", "projects", "resume", "skills", "experience", "education", "github", "contact", "browser", "snake", "settings"];
+const phoneHomeApps: AppId[] = ["about", "projects", "resume", "skills", "experience", "education", "github", "contact", "browser", "snake", "canopy", "settings"];
 const phoneDockApps: AppId[] = ["about", "projects", "resume", "contact"];
 const appName = (id: AppId) => apps.find((a) => a.id === id)!.name;
 export default function Desktop() {
@@ -399,7 +399,7 @@ export default function Desktop() {
             className="desktop-context"
             style={{ left: context.x, top: context.y }}
           >
-            <span className="eyebrow">PIXEL DESKTOP</span>
+            <span className="eyebrow">DESKTOP</span>
             <button onClick={() => open("about")}>About this developer</button>
             <button onClick={() => open("projects")}>Explore projects</button>
             <button

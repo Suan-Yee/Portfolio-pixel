@@ -6,7 +6,7 @@ import PixelIcon from "./PixelIcon";
 import { isPhoneLayout } from "@/lib/phone-layout";
 
 const STORAGE_KEY = "pixel-desktop-grid-v2";
-const desktopApps = apps.filter(a => ["about", "projects", "resume", "skills", "github", "contact", "browser", "snake"].includes(a.id));
+const desktopApps = apps.filter(a => ["about", "projects", "resume", "skills", "github", "contact", "browser", "snake", "canopy"].includes(a.id));
 const ids = desktopApps.map(a => a.id);
 const point = (cell: Cell) => ({ x: GRID.padding + cell.col * GRID.width, y: GRID.padding + cell.row * GRID.height });
 

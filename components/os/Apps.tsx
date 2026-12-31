@@ -42,12 +42,6 @@ type Props = {
 export function AboutApp({ open }: Pick<Props, "open">) {
   return (
     <div className="about-app">
-      <div className="intro-top">
-        <span className="availability">
-          <i />
-          {profile.availability}
-        </span>
-      </div>
       <div className="about-hero">
         <div>
           <h1>
@@ -624,10 +618,12 @@ export function SettingsApp(p: Props) {
 }
 import BrowserApp from "./BrowserApp";
 import SnakeApp from "./SnakeApp";
+import CanopyApp from "./CanopyApp";
 export function Application({ id, ...p }: Props & { id: AppId }) {
   switch (id) {
     case "browser": return <BrowserApp />;
     case "snake": return <SnakeApp />;
+    case "canopy": return <CanopyApp />;
     case "about":
       return <AboutApp open={p.open} />;
     case "projects":

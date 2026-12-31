@@ -5,6 +5,7 @@ import "./ui-system.css";
 import "./mobile.css";
 import "./themes.css";
 import "./phone.css";
+import "./modern-shell.css";
 
 export const metadata: Metadata = {
   title: "Suan Yee Aung — Software Engineer",

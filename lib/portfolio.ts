@@ -1,24 +1,24 @@
 // Portfolio content supplied by Suan Yee Aung and his CV.
 export const profile = {
   name: "Suan Yee Aung", firstName: "Suan Yee Aung", role: "Software Engineer", focus: "Java Backend Developer",
-  introduction: "I’m a software engineer with 2+ years of experience maintaining and enhancing existing Java applications for Japanese trading and enterprise systems. I work on customer-requested modifications, defect resolution, batch processing, SQL queries, and business reporting, and build backend applications and automation tools. I quickly learn unfamiliar codebases, debug across frontend, backend, and database layers, and turn operational requirements into maintainable modules. I’m comfortable using AI-assisted and agentic coding workflows to speed up repository analysis, implementation planning, debugging, and documentation.",
+  introduction: "I’m a Java backend developer experienced in securities systems, including an internet trading system, an electronic prospectus delivery system, a sales staff support system and an integrated data management system. I quickly learn unfamiliar codebases, debug across frontend, backend and database layers, and turn operational requirements into maintainable modules. I’m comfortable using AI-assisted and agentic coding workflows to speed up repo analysis, implementation planning, debugging, and documentation. I build backend applications with Spring Boot, Spring Data JPA, PostgreSQL and MySQL.",
   introductionParts: [
-    "I’m a software engineer with 2+ years of experience maintaining and enhancing existing Java applications for Japanese trading and enterprise systems.",
-    "I work on customer-requested modifications, defect resolution, batch processing, SQL queries, and business reporting, and build backend applications and automation tools.",
-    "I quickly learn unfamiliar codebases, debug across frontend, backend, and database layers, and turn operational requirements into maintainable modules.",
-    "I’m comfortable using AI-assisted and agentic coding workflows to speed up repository analysis, implementation planning, debugging, and documentation.",
-  ],
-  location: "", availability: "2+ years of experience", email: "mgsuansyeey@gmail.com", phone: "+95 9 442502737",
+    "I’m a Java backend developer experienced in securities systems, including an internet trading system, an electronic prospectus delivery system, a sales staff support system and an integrated data management system.",
+    "I quickly learn unfamiliar codebases, debug across frontend, backend and database layers, and turn operational requirements into maintainable modules.",
+    "I’m comfortable using AI-assisted and agentic coding workflows to speed up repo analysis, implementation planning, debugging, and documentation.",
+    "I build backend applications with Spring Boot, Spring Data JPA, PostgreSQL and MySQL."
+],
+  location: "", availability: "Java backend", email: "mgsuansyeey@gmail.com", phone: "+95 9 442502737",
   github: "https://github.com/Suan-Yee", linkedin: "https://www.linkedin.com/in/suan-yee-aung-3100b8243",
   cv: "/cv/Suan_Yee_Aung_CV.docx", sample: false,
 };
-export type AppId = "browser" | "snake" | "about" | "projects" | "resume" | "skills" | "experience" | "education" | "github" | "contact" | "settings" | "trash";
+export type AppId = "browser" | "snake" | "canopy" | "about" | "projects" | "resume" | "skills" | "experience" | "education" | "github" | "contact" | "settings" | "trash";
 export const apps: { id: AppId; name: string; file: string }[] = [
   { id: "about", name: "About me", file: "about_me.exe" }, { id: "projects", name: "Projects", file: "projects.app" },
   { id: "resume", name: "My résumé", file: "resume.cv" }, { id: "skills", name: "Skills", file: "skills.pkg" },
   { id: "experience", name: "Experience", file: "experience.log" }, { id: "education", name: "Education", file: "education.edu" },
   { id: "github", name: "GitHub", file: "source_terminal" }, { id: "contact", name: "Contact", file: "hello.mail" },
-  { id: "browser", name: "Browser", file: "showcase.browser" }, { id: "snake", name: "Snake", file: "snake.game" },
+  { id: "browser", name: "Browser", file: "showcase.browser" }, { id: "snake", name: "Snake", file: "snake.game" }, { id: "canopy", name: "Canopy", file: "canopy.gen" },
   { id: "settings", name: "Settings", file: "preferences.sys" }, { id: "trash", name: "Recycle bin", file: "recycle_bin" },
 ];
 export const projects = [
@@ -52,15 +52,16 @@ export const projects = [
   },
 ];
 export const skillGroups = [
-  { name: "Programming languages", label: "Core development", items: ["Java", "Go (Golang)", "TypeScript", "JavaScript", "SQL"] },
+  { name: "Programming languages", label: "Core development", items: ["Java", "Go (Golang)", "TypeScript", "JavaScript", "SQL", "Shell scripting"] },
   { name: "Automation & scripting", label: "Everyday workflows", items: ["Excel VBA", "VBScript", "PowerShell", "Windows batch scripting"] },
-  { name: "Backend", label: "Services & APIs", items: ["Spring Boot", "Spring Security", "Spring Data JPA", "Node.js", "Express"] },
-  { name: "Databases & caching", label: "Persistence & data", items: ["PostgreSQL", "MySQL", "Oracle", "MongoDB", "Redis"] },
-  { name: "Frontend", label: "Application interfaces", items: ["React", "Thymeleaf", "JSP", "Tailwind CSS"] },
-  { name: "Tools", label: "Build & delivery", items: ["Git", "SVN", "Apache Ant", "Maven", "Jenkins", "Docker"] },
+  { name: "Backend", label: "Services & APIs", items: ["Spring Boot", "Spring Security", "Spring Data JPA", "Node.js", "Express", "OpenAPI", "Apache Struts"] },
+  { name: "Databases & caching", label: "Persistence & data", items: ["PostgreSQL", "MySQL", "Oracle", "MongoDB", "Redis", "Flyway"] },
+  { name: "Frontend", label: "Application interfaces", items: ["React", "Thymeleaf", "JSP", "Tailwind CSS", "JSF"] },
+  { name: "Tools", label: "Build & delivery", items: ["Git", "SVN", "Apache Ant", "Maven", "Jenkins", "Docker", "Gradle", "WildFly", "JUnit", "Burp Suite", "Oracle Data Pump"] },
+  { name: "AI Development Tools", label: "AI-assisted development", items: ["GitHub Copilot Skills", "OpenAI Codex", "Claude"] },
 ];
 export const experience = [
-  { date: "July 2024 — Present", title: "Software Engineer", place: "DIR-ACE Technology Ltd. (DAT)", description: "Maintain four Financial Plate applications for Japanese securities clients: internet trading (WB4), electronic document delivery (LBX), sales support (SFA), and data management (EPM2). Implement client requests and resolve defects in JSP screens, JavaBeans server logic, and SQL queries. Walk through manual processes with Japanese team leads, then build PowerShell or Excel VBA tools that run the steps with one click. Maintain batch jobs, reports, and ad hoc data extracts for securities operations. Manage source code with SVN and compile and package Java applications with Apache Ant." },
+  {"date": "June 2024 – December 2026", "title": "Software Engineer", "place": "DIR-ACE Technology Ltd. (DAT)", "description": "Developed and maintained four enterprise Java applications for securities clients: internet trading (WB4), electronic prospectus delivery (LBX), sales support (SFA), and data management (EPM2). Worked across both layers of a multi-tenant online trading platform: a JSP/Java web front end on WildFly, and a plugin-based business layer (Handler, Service, and DAO) on Oracle, connected through messaging middleware. Implemented screen enhancements in a configuration-driven MVC framework, where one shared codebase serves 16 brokerage configurations with company-specific screens and routing. Diagnosed defects end to end, from JSP and request mapping through middleware messages to business logic and SQL, and performed root cause and impact analysis to design fixes that preserve existing services and database structures. Remediated web security vulnerabilities identified in security assessments and verified the fixes with Burp Suite. Performed unit and integration testing across order entry, trade history and account updates, with documented regression evidence. Automated database extraction, reporting and release checks with PowerShell, SQL, Jenkins and Excel VBA."},
   { date: "February 2024 — June 2024", title: "On-the-Job Trainee", place: "ACE Inspiration", description: "Contributed to Community Hub, an employee platform built with Java, Spring Boot, MySQL, and Thymeleaf, where staff could publish posts, share media, search discussions, comment, and save bookmarks. Developed membership workflows, polls, announcements, and WebSocket chat. Integrated Cloudinary for media uploads and Excel for employee imports." },
 ];
 export const education = [
